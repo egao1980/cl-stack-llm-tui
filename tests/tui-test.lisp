@@ -103,7 +103,12 @@
   (let ((s (now-iso)))
     (ok (>= (length s) 19))
     (ok (char= #\- (char s 4)))
-    (ok (char= #\T (char s 10))))
+    (ok (char= #\T (char s 10)))
+    (ok (or (char= #\Z (char s 19)) (find (char s 19) "+-")) "ends in Z or an offset"))
+  (ok (= 0 (datetime-protocol:instant-seconds
+            (datetime-protocol:zoned-moment-to-instant
+             (datetime-protocol:parse-rfc3339 (now-iso 2208988800)))))
+      "the offset makes the local time name one instant")
   (let ((js (stack-json:decode (tool-now nil))))
     (ok (gethash "iso" js))))
 
