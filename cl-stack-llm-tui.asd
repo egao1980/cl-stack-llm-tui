@@ -1,5 +1,5 @@
 (defsystem "cl-stack-llm-tui"
-  :version "0.1.0"
+  :version "0.1.1"
   :description "TUI agent chat over LM Studio or vllm.cpp, with tools + a stdio MCP server"
   :author "egao1980"
   :license "MIT"
@@ -17,6 +17,8 @@
                "json-protocol"
                "json-backend-jzon"
                "cl-stack-pathlib"
+               ;; 0.1.1: now-iso via datetime-protocol (local-offset-zone)
+               (:version "datetime-protocol" "0.6.0")
                "babel")
   :serial t
   :pathname "src"

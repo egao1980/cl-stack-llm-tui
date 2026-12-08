@@ -1,10 +1,10 @@
 (in-package #:cl-stack-llm-tui)
 
 (defun now-iso (&optional (universal (get-universal-time)))
-  (multiple-value-bind (sec min hour date month year)
-      (decode-universal-time universal)
-    (format nil "~4,'0d-~2,'0d-~2,'0dT~2,'0d:~2,'0d:~2,'0d"
-            year month date hour min sec)))
+  "UNIVERSAL as RFC 3339 local time with its UTC offset (2026-12-08T11:15:00+01:00)."
+  (let ((instant (datetime-protocol:make-instant (- universal 2208988800))))
+    (datetime-protocol:print-rfc3339
+     (datetime-protocol:instant-in-zone instant (datetime-protocol:local-offset-zone instant)))))
 
 (defun tool-now (args)
   (declare (ignore args))
