@@ -1,7 +1,7 @@
 (defsystem "cl-stack-llm-tui"
   :version "0.1.1"
   :description "TUI agent chat over LM Studio or vllm.cpp, with tools + a stdio MCP server"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("alexandria"
                "llm-protocol"
@@ -38,7 +38,7 @@
 (defsystem "cl-stack-llm-tui/vllm"
   :version "0.1.0"
   :description "Optional vllm.cpp backend for cl-stack-llm-tui"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("cl-stack-llm-tui" "llm-backend-vllm-cpp" "vllm-cpp")
   :serial t
