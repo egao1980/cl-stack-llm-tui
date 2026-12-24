@@ -46,7 +46,7 @@
   :components ((:file "vllm")))
 
 (defsystem "cl-stack-llm-tui/tests"
-  :depends-on ("cl-stack-llm-tui" "rove")
+  :depends-on ("cl-stack-llm-tui" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
